@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10120f">
+  <meta name="description" content="바이브 코딩과 파이썬으로 아이디어를 작동하는 결과물로 만드는 개발자 한용덕의 포트폴리오입니다.">
+  <title>한용덕 — Developer Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10120f;
+      --surface: #181b17;
+      --surface-2: #20231e;
+      --text: #f0f1e9;
+      --muted: #a1a69a;
+      --line: rgba(240, 241, 233, .12);
+      --accent: #c5f467;
+      --accent-ink: #171b10;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { color: var(--accent-ink); background: var(--accent); }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(16, 18, 15, .84);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 800 15px var(--mono);
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: var(--muted); font-size: 13px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .nav-cta {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text) !important;
+    }
+    .menu-button {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 7px 10px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 64px;
+      padding-block: 96px 112px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(197, 244, 103, .7);
+    }
+    h1 {
+      margin: 24px 0 20px;
+      font-size: clamp(46px, 7vw, 82px);
+      line-height: 1.12;
+      letter-spacing: -.075em;
+      font-weight: 750;
+    }
+    h1 .accent { color: var(--accent); }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--accent); color: var(--accent-ink); }
+    .button-primary:hover { background: #d3ff83; }
+    .button-secondary { border-color: var(--line); color: var(--text); }
+    .button-secondary:hover { border-color: rgba(197, 244, 103, .55); }
+    .arrow { font-size: 17px; line-height: 1; }
+
+    .terminal {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #151713;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .28);
+      transform: rotate(1.5deg);
+    }
+    .terminal::before {
+      position: absolute;
+      z-index: 0;
+      inset: -35%;
+      background: radial-gradient(ellipse at 70% 20%, rgba(197, 244, 103, .08), transparent 46%);
+      content: "";
+      pointer-events: none;
+    }
+    .terminal-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 15px 17px;
+      border-bottom: 1px solid var(--line);
+    }
+    .terminal-bar i { width: 8px; height: 8px; border-radius: 50%; background: #51564b; }
+    .terminal-bar i:first-child { background: #ed786f; }
+    .terminal-bar i:nth-child(2) { background: #e6bd59; }
+    .terminal-bar i:nth-child(3) { background: #8fca67; }
+    .terminal-title { margin-left: auto; color: #777d71; font: 10px var(--mono); }
+    .terminal-body {
+      position: relative;
+      min-height: 300px;
+      padding: 28px 24px 32px;
+      font: 12px/2.1 var(--mono);
+    }
+    .code-muted { color: #747b6d; }
+    .code-green { color: var(--accent); }
+    .code-blue { color: #91c5ee; }
+    .code-orange { color: #e9a978; }
+    .code-white { color: #e4e6dc; }
+    .terminal-note {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      color: #747b6d;
+      font: 10px var(--mono);
+    }
+
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 28px;
+      padding: 17px 0;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track span { display: inline-flex; align-items: center; gap: 28px; }
+    .ticker-track b { color: var(--accent); font-weight: 400; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    section { padding-block: 112px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 42px; }
+    .section-kicker { color: var(--accent); font: 11px var(--mono); letter-spacing: .12em; }
+    h2 { margin: 10px 0 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; letter-spacing: -.06em; }
+    .section-intro { max-width: 370px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .about-card {
+      min-height: 270px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .about-card h3 { margin: 0 0 16px; font-size: 19px; letter-spacing: -.04em; }
+    .about-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .about-card .big-number { display: block; margin-top: 24px; color: var(--accent); font: 12px var(--mono); }
+    .principles { display: grid; gap: 13px; margin-top: 20px; }
+    .principle { display: flex; gap: 12px; align-items: center; color: #d7d9d0; font-size: 13px; }
+    .check { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: rgba(197, 244, 103, .12); color: var(--accent); font-size: 11px; }
+
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill-card {
+      min-height: 205px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: rgba(197, 244, 103, .42); }
+    .skill-icon { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 24px; border: 1px solid rgba(197, 244, 103, .2); border-radius: 9px; color: var(--accent); font: 15px var(--mono); }
+    .skill-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: 12px; }
+
+    .project-list { display: grid; gap: 14px; }
+    .project {
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 25px 28px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .project:hover { border-color: rgba(197, 244, 103, .4); background: #1c2019; }
+    .project-number { color: var(--accent); font: 12px var(--mono); }
+    .project h3 { margin: 0 0 5px; font-size: 17px; letter-spacing: -.03em; }
+    .project p { margin: 0; color: var(--muted); font-size: 12px; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: end; gap: 7px; }
+    .tag { padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: #bdc1b6; font: 10px var(--mono); }
+    .project-note { margin: 15px 0 0; color: #777d71; font-size: 11px; }
+
+    .contact {
+      position: relative;
+      overflow: hidden;
+      padding: 60px;
+      border: 1px solid rgba(197, 244, 103, .2);
+      border-radius: 12px;
+      background: linear-gradient(120deg, #1c2117, #171a15 65%);
+    }
+    .contact::after {
+      position: absolute;
+      top: -110px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(197, 244, 103, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(197, 244, 103, .025), 0 0 0 72px rgba(197, 244, 103, .02);
+      content: "";
+      pointer-events: none;
+    }
+    .contact h2 { max-width: 560px; margin-block: 12px 16px; }
+    .contact p { max-width: 480px; margin: 0; color: var(--muted); font-size: 14px; }
+    .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .email-text { color: #d8dccf; font: 12px var(--mono); }
+    .copy-button { border: 0; padding: 6px; background: transparent; color: var(--accent); font-size: 11px; cursor: pointer; }
+    .copy-button:hover { text-decoration: underline; }
+    footer { display: flex; justify-content: space-between; gap: 18px; padding-block: 28px; color: #777d71; font-size: 11px; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { height: 64px; }
+      .menu-button { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 63px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 16px;
+        border-bottom: 1px solid var(--line);
+        background: #121410;
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 4px; }
+      .nav-cta { margin-top: 8px; text-align: center; }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 48px; padding-block: 82px 76px; }
+      .hero-copy { font-size: 14px; }
+      .terminal { max-width: 500px; transform: rotate(.5deg); }
+      .terminal-body { min-height: 275px; padding-inline: 18px; font-size: 11px; }
+      section { padding-block: 78px; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 28px; }
+      .section-intro { max-width: 100%; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-card { min-height: 0; padding: 24px; }
+      .skills { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .skill-card { min-height: 190px; padding: 18px; }
+      .project { grid-template-columns: 34px 1fr; gap: 12px; padding: 20px; }
+      .tags { grid-column: 2; justify-content: start; }
+      .contact { padding: 34px 24px; }
+      .contact::after { right: -190px; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .skills { grid-template-columns: 1fr; }
+      .skill-card { min-height: 0; }
+      .skill-icon { margin-bottom: 15px; }
+      .email-text { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="#home" aria-label="한용덕 포트폴리오 홈">
+        <span class="brand-mark">H</span>
+        <span>한용덕<span style="color:var(--accent)">.</span></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">메뉴</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">소개</a>
+        <a href="#skills">기술</a>
+        <a href="#projects">프로젝트</a>
+        <a class="nav-cta" href="#contact">연락하기 <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-content reveal">
+        <div class="eyebrow"><span class="status-dot"></span> 아이디어를 코드로 만듭니다</div>
+        <h1>안녕하세요,<br><span class="accent">한용덕</span>입니다.</h1>
+        <p class="hero-copy">바이브 코딩의 빠른 실험과 파이썬의 단단한 자동화를 좋아합니다. 작게 시작해 직접 써볼 수 있는 결과물로 완성합니다.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">작업 분야 보기 <span class="arrow" aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#contact">함께 이야기하기 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="terminal reveal" aria-label="코드로 아이디어를 구현하는 모습">
+        <div class="terminal-bar"><i></i><i></i><i></i><span class="terminal-title">idea_to_product.py</span></div>
+        <div class="terminal-body">
+          <div><span class="code-muted">01 </span><span class="code-blue">class</span> <span class="code-green">Builder</span>:</div>
+          <div><span class="code-muted">02 </span>&nbsp;&nbsp;<span class="code-blue">def</span> <span class="code-orange">__init__</span>(self):</div>
+          <div><span class="code-muted">03 </span>&nbsp;&nbsp;&nbsp;&nbsp;self.name = <span class="code-orange">"한용덕"</span></div>
+          <div><span class="code-muted">04 </span>&nbsp;&nbsp;&nbsp;&nbsp;self.focus = [</div>
+          <div><span class="code-muted">05 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-orange">"Vibe Coding"</span>,</div>
+          <div><span class="code-muted">06 </span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-orange">"Python"</span></div>
+          <div><span class="code-muted">07 </span>&nbsp;&nbsp;&nbsp;&nbsp;]</div>
+          <div><span class="code-muted">08 </span></div>
+          <div><span class="code-muted">09 </span>&nbsp;&nbsp;<span class="code-blue">def</span> <span class="code-orange">build</span>(self, idea):</div>
+          <div><span class="code-muted">10 </span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-blue">return</span> <span class="code-white">make_it_real</span>(idea)</div>
+          <span class="terminal-note"># keep building_</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>PYTHON <b>✳</b> VIBE CODING <b>✳</b> AUTOMATION <b>✳</b> CREATIVE BUILDING <b>✳</b> PYTHON <b>✳</b> VIBE CODING <b>✳</b> AUTOMATION <b>✳</b> CREATIVE BUILDING <b>✳</b></span>
+        <span>PYTHON <b>✳</b> VIBE CODING <b>✳</b> AUTOMATION <b>✳</b> CREATIVE BUILDING <b>✳</b> PYTHON <b>✳</b> VIBE CODING <b>✳</b> AUTOMATION <b>✳</b> CREATIVE BUILDING <b>✳</b></span>
+      </div>
+    </div>
+
+    <section class="wrap" id="about">
+      <div class="section-heading reveal">
+        <div><div class="section-kicker">01 / ABOUT</div><h2>만드는 과정을<br>즐깁니다.</h2></div>
+        <p class="section-intro">복잡한 아이디어를 누구나 쉽게 써볼 수 있는 형태로 바꾸는 일을 합니다. 빠르게 만들고, 사용해보고, 더 나은 답을 찾습니다.</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card reveal">
+          <h3>작게 만들고, 빠르게 배우기</h3>
+          <p>완벽한 계획보다 작동하는 첫 버전을 중요하게 생각합니다. 바이브 코딩으로 아이디어를 신속하게 실험하고, 실제 사용 경험을 바탕으로 다듬습니다.</p>
+          <span class="big-number">01 — BUILD / 02 — TEST / 03 — IMPROVE</span>
+        </article>
+        <article class="about-card reveal">
+          <h3>제가 중요하게 생각하는 것</h3>
+          <p>기술은 문제를 해결하고 사람의 시간을 아껴줄 때 가장 빛난다고 믿습니다.</p>
+          <div class="principles">
+            <div class="principle"><span class="check" aria-hidden="true">✓</span> 실제로 쓸 수 있는 결과물</div>
+            <div class="principle"><span class="check" aria-hidden="true">✓</span> 읽기 쉽고 유지하기 좋은 코드</div>
+            <div class="principle"><span class="check" aria-hidden="true">✓</span> 꾸준한 실험과 배움</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <div class="section-heading reveal">
+        <div><div class="section-kicker">02 / WHAT I DO</div><h2>관심 분야</h2></div>
+        <p class="section-intro">아이디어를 구현하는 데 필요한 도구를 유연하게 선택하고, 새로운 기술을 꾸준히 익힙니다.</p>
+      </div>
+      <div class="skills">
+        <article class="skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">Py</div>
+          <h3>파이썬 개발</h3>
+          <p>업무 자동화, 데이터 처리, 작은 유틸리티와 웹 도구를 만듭니다.</p>
+        </article>
+        <article class="skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+          <h3>바이브 코딩</h3>
+          <p>AI와 함께 아이디어를 탐색하고, 빠르게 프로토타입을 구현합니다.</p>
+        </article>
+        <article class="skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">UI</div>
+          <h3>웹 인터페이스</h3>
+          <p>HTML, CSS, JavaScript로 직관적이고 반응형인 화면을 구성합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects">
+      <div class="section-heading reveal">
+        <div><div class="section-kicker">03 / FOCUS AREAS</div><h2>이런 것을 만듭니다.</h2></div>
+        <p class="section-intro">관심 기술을 실제 문제에 적용해보는 작업 방향입니다. 작은 시도에서 쓸모 있는 도구를 만들어갑니다.</p>
+      </div>
+      <div class="project-list">
+        <article class="project reveal">
+          <span class="project-number">01</span>
+          <div><h3>반복 업무 자동화</h3><p>매일 반복하는 작업을 파이썬 스크립트와 간단한 도구로 줄입니다.</p></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Automation</span></div>
+        </article>
+        <article class="project reveal">
+          <span class="project-number">02</span>
+          <div><h3>아이디어 프로토타이핑</h3><p>바이브 코딩으로 가설을 빠르게 확인할 수 있는 웹 프로토타입을 만듭니다.</p></div>
+          <div class="tags"><span class="tag">Vibe Coding</span><span class="tag">JavaScript</span></div>
+        </article>
+        <article class="project reveal">
+          <span class="project-number">03</span>
+          <div><h3>데이터를 다루는 작은 도구</h3><p>데이터를 정리하고 살펴보는 과정을 쉽고 명확하게 만듭니다.</p></div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Data</span></div>
+        </article>
+      </div>
+      <p class="project-note reveal">* 위 항목은 현재 관심을 두고 있는 작업 분야를 소개합니다.</p>
+    </section>
+
+    <section class="wrap" id="contact">
+      <div class="contact reveal">
+        <div class="section-kicker">04 / CONTACT</div>
+        <h2>좋은 아이디어가 있나요?<br>함께 만들어봐요.</h2>
+        <p>새로운 프로젝트, 협업, 편한 인사 모두 환영합니다. 이메일로 연락해 주세요.</p>
+        <div class="contact-actions">
+          <a class="button button-primary" href="mailto:hanyongduk@gmail.com">이메일 보내기 <span class="arrow" aria-hidden="true">↗</span></a>
+          <span class="email-text">hanyongduk@gmail.com</span>
+          <button class="copy-button" type="button" id="copy-email">주소 복사</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> 한용덕. Made with curiosity.</span>
+    <a href="#home">처음으로 ↑</a>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuButton.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const copyButton = document.getElementById("copy-email");
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("hanyongduk@gmail.com");
+        copyButton.textContent = "복사 완료!";
+      } catch (error) {
+        window.location.href = "mailto:hanyongduk@gmail.com";
+        copyButton.textContent = "이메일 앱 열기";
+      }
+      window.setTimeout(() => { copyButton.textContent = "주소 복사"; }, 2200);
+    });
+
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
